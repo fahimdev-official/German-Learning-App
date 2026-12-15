@@ -52,10 +52,10 @@
    </div>
    <div class="section-title"><h3>তোমার Learning Path</h3><a onclick="go('levels')">সব Level দেখো →</a></div>
    <div class="grid course-grid">
-    <div class="card course" onclick="setLevel('A1');go('levels')"><span class="arrow">↗</span><div class="course-icon">🌱</div><h4>A1 — Beginner</h4><p>শুরু থেকে জার্মান শেখা</p></div>
-    <div class="card course a2" onclick="setLevel('A2');go('levels')"><span class="arrow">↗</span><div class="course-icon">📘</div><h4>A2 — Elementary</h4><p>দৈনন্দিন কথাবার্তা</p></div>
-    <div class="card course b1" onclick="setLevel('B1');go('levels')"><span class="arrow">↗</span><div class="course-icon">🎯</div><h4>B1 — Intermediate</h4><p>নিজের মত প্রকাশ করা</p></div>
-    <div class="card course b2" onclick="setLevel('B2');go('levels')"><span class="arrow">🚀</span><div class="course-icon">🏆</div><h4>B2 — Upper Intermediate</h4><p>আরও সাবলীল জার্মান</p></div>
+    <div class="card course" onclick="openLevelMenu('A1')"><span class="arrow">↗</span><div class="course-icon">🌱</div><h4>A1 — Beginner</h4><p>শুরু থেকে জার্মান শেখা</p></div>
+    <div class="card course a2" onclick="openLevelMenu('A2')"><span class="arrow">↗</span><div class="course-icon">📘</div><h4>A2 — Elementary</h4><p>দৈনন্দিন কথাবার্তা</p></div>
+    <div class="card course b1" onclick="openLevelMenu('B1')"><span class="arrow">↗</span><div class="course-icon">🎯</div><h4>B1 — Intermediate</h4><p>নিজের মত প্রকাশ করা</p></div>
+    <div class="card course b2" onclick="openLevelMenu('B2')"><span class="arrow">🚀</span><div class="course-icon">🏆</div><h4>B2 — Upper Intermediate</h4><p>আরও সাবলীল জার্মান</p></div>
    </div>
    <div class="section-title"><h3>Quick Access</h3><span class="sub">এক ক্লিকে অনুশীলন</span></div>
    <div class="grid module-grid">
@@ -130,6 +130,7 @@ window.addEventListener('popstate',()=>{const page=pageFromPath();renderPage(pag
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 $('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
 function setLevel(level){activeLevel=level;localStorage.setItem('dbs_level',level);document.querySelectorAll('.level').forEach(x=>x.classList.toggle('selected',x.dataset.level===level));$('learnLevel').value=level;toast(level+' Level selected');buildDeck()}
+function openLevelMenu(level){setLevel(level);go('levels')}
 function refreshStats(){let total=items.length,done=items.filter(x=>learned.has(x.de)).length,customCount=custom.length,pct=total?Math.round(done/total*100):0;$('totalWords').textContent=total;$('learnedTotal').textContent=done;$('statLearned').textContent=done;$('customTotal').textContent=customCount;$('progressPct').textContent=pct+'%';$('overallBar').style.width=pct+'%';$('progressLine').style.width=pct+'%';$('progressLabel').textContent=pct+'%';$('progressText').textContent=done+' / '+total+' শব্দ শেখা হয়েছে'}
 function buildDeck(){let type=$('learnType').value,level=$('learnLevel').value,only=$('onlyUnlearned').checked;deck=items.filter(x=>(level==='All'||x.level===level)&&(type==='all'||x.type===type)&&(!only||!learned.has(x.de)));deckIndex=Math.min(deckIndex,Math.max(0,deck.length-1));renderCard()}
 function renderCard(){let w=deck[deckIndex];if(!w){$('cardWord').textContent='কোনো শব্দ নেই';$('cardMeaning').textContent='';$('cardMeaning').classList.add('hidden');$('cardCount').textContent='0 / 0';$('deckCount').textContent='0 words';return}revealed=false;$('cardWord').textContent=w.de;$('cardMeaning').textContent=w.bn;$('cardMeaning').classList.add('hidden');$('cardHint').textContent='✧ ডাবল-ক্লিক করে বাংলা অর্থ দেখো';$('cardCount').textContent=(deckIndex+1)+' / '+deck.length;$('cardType').textContent=w.level+' • '+w.type.toUpperCase();$('deckCount').textContent=deck.length+' words';$('markLearned').textContent=learned.has(w.de)?'✓ Learned — আবার চাপলে Undo':'✓ Mark as Learned'}
