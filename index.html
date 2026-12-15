@@ -121,11 +121,12 @@ items=[...items,...custom];
 const $=id=>document.getElementById(id);
 function persist(){localStorage.setItem('dbs_custom',JSON.stringify(custom));localStorage.setItem('dbs_learned',JSON.stringify([...learned]));localStorage.setItem('dbs_level',activeLevel);refreshStats()}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),2300)}
-function renderPage(page){if(!$('page-'+page))page='dashboard';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('globalBackWrap').classList.toggle('hidden',page==='dashboard');$('sidebar').classList.remove('open');if(page==='learn')buildDeck();if(page==='words')renderWords();if(page==='dashboard')refreshStats();window.scrollTo({top:0,behavior:'smooth'})}
-function go(page){if(!$('page-'+page))return;const current=history.state&&history.state.dbsPage;if(current!==page){history.pushState({...(history.state||{}),dbsPage:page},'')}renderPage(page)}
-function goBack(){if(history.state&&history.state.dbsPage){history.back()}else{go('dashboard')}}
-history.replaceState({...(history.state||{}),dbsPage:document.querySelector('.page.active')?.id.replace('page-','')||'dashboard'},'');
-window.addEventListener('popstate',event=>{const page=event.state&&event.state.dbsPage;renderPage(page||'dashboard')});
+function routeFor(page){if(page==='dashboard')return '/';if(page==='learn')return '/'+activeLevel;return '/'+page}
+function pageFromPath(){const part=decodeURIComponent(location.pathname.replace(/^\\/+|\\/+$/g,''));if(['A1','A2','B1','B2'].includes(part)){activeLevel=part;localStorage.setItem('dbs_level',activeLevel);return 'learn'}if(['learn','levels','words','quiz','settings'].includes(part))return part;return 'dashboard'}
+function renderPage(page){if(!$('page-'+page))page='dashboard';document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));$('page-'+page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));$('globalBackWrap').classList.toggle('hidden',page==='dashboard');$('sidebar').classList.remove('open');if(page==='learn'){$('learnLevel').value=activeLevel;buildDeck()}if(page==='words')renderWords();if(page==='dashboard')refreshStats();window.scrollTo({top:0,behavior:'smooth'})}
+function go(page){if(!$('page-'+page))return;const url=routeFor(page);if(location.pathname!==url){history.pushState({...(history.state||{}),dbsPage:page,dbsLevel:activeLevel},'',url)}renderPage(page)}
+function goBack(){if(history.length>1){history.back()}else{go('dashboard')}}
+window.addEventListener('popstate',()=>{const page=pageFromPath();renderPage(page)});
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 $('menuBtn').onclick=()=>$('sidebar').classList.toggle('open');
 function setLevel(level){activeLevel=level;localStorage.setItem('dbs_level',level);document.querySelectorAll('.level').forEach(x=>x.classList.toggle('selected',x.dataset.level===level));$('learnLevel').value=level;toast(level+' Level selected');buildDeck()}
@@ -153,6 +154,6 @@ function clearProgress(){if(confirm('শেখার সব status reset কর�
 function saveSettings(){activeLevel=$('defaultLevel').value;persist();$('learnLevel').value=activeLevel;toast('Settings saved')}
 $('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){$('wordSearch').value=e.target.value;go('words');renderWords()}});
 $('themeBtn').onclick=()=>{document.body.classList.toggle('light');if(document.body.classList.contains('light')){document.documentElement.style.setProperty('--bg','#eef3fb');document.documentElement.style.setProperty('--panel','#fff');document.documentElement.style.setProperty('--text','#15233b');document.documentElement.style.setProperty('--line','#d4deed');toast('Light theme চালু হয়েছে')}else{document.documentElement.style.setProperty('--bg','#080d1b');document.documentElement.style.setProperty('--text','#edf3ff');document.documentElement.style.setProperty('--line','#263653');toast('Dark theme চালু হয়েছে')}};
-refreshStats();$('learnLevel').value=activeLevel;buildDeck();
+const initialPage=pageFromPath();history.replaceState({...(history.state||{}),dbsPage:initialPage,dbsLevel:activeLevel},'',location.pathname==='/'?'/':location.pathname);renderPage(initialPage);refreshStats();$('learnLevel').value=activeLevel;buildDeck();
 </script>
 </body></html>
