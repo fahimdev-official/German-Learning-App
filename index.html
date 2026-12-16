@@ -204,7 +204,7 @@ function saveSettings(){activeLevel=$('defaultLevel').value;persist();$('learnLe
 $('globalSearch').addEventListener('keydown',e=>{if(e.key==='Enter'){$('wordSearch').value=e.target.value;go('words');renderWords()}});
 $('themeBtn').onclick=()=>{document.body.classList.toggle('dark-theme');toast(document.body.classList.contains('dark-theme')?'Dark theme চালু হয়েছে':'Light theme চালু হয়েছে')};
 refreshStats();$('learnLevel').value=activeLevel;buildDeck();
-function syncRoute(){const part=decodeURIComponent(location.pathname.replace(/^\\/+|\\/+$/g,''));const match=part.match(/^(A1|A2|B1|B2)$/i);if(match){activeLevel=match[1].toUpperCase();localStorage.setItem('dbs_level',activeLevel);$('learnLevel').value=activeLevel;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('selected',x.dataset.level===activeLevel));go('levels',false);return}const page=['dashboard','learn','levels','quiz','add','words','backup','settings'].includes(part)?part:'dashboard';go(page,false)}window.addEventListener('popstate',syncRoute);
+function syncRoute(){const part=decodeURIComponent(location.pathname).split('/').filter(Boolean).join('/');const match=part.match(/^(A1|A2|B1|B2)$/i);if(match){activeLevel=match[1].toUpperCase();localStorage.setItem('dbs_level',activeLevel);$('learnLevel').value=activeLevel;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('selected',x.dataset.level===activeLevel));go('levels',false);return}const page=['dashboard','learn','levels','quiz','add','words','backup','settings'].includes(part)?part:'dashboard';go(page,false)}window.addEventListener('popstate',syncRoute);
 syncRoute();
 </script>
 </body></html>
