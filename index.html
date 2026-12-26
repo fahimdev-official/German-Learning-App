@@ -679,7 +679,7 @@ function renderCountries(){
 function countryChoices(correct){return [correct,...COUNTRIES.filter(c=>c.code!==correct.code).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5)}
 function startCountryQuiz(mode){
  countryQuiz={mode,items:[...COUNTRIES].sort(()=>Math.random()-.5).slice(0,10),index:0,score:0,locked:false};
- $('countryQuizSetup').classList.add('hidden');$('countryQuizPlay').classList.remove('hidden');$('countryQuizResult').classList.add('hidden');renderCountryQuestion();
+ $('countryQuizPlay').classList.remove('hidden');$('countryQuizResult').classList.add('hidden');renderCountryQuestion();
 }
 function renderCountryQuestion(){
  const q=countryQuiz.items[countryQuiz.index];countryQuiz.locked=false;
