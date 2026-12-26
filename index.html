@@ -735,12 +735,19 @@ function renderCountryQuestion(){
  const q=countryQuiz.items[countryQuiz.index];countryQuiz.locked=false;
  $('countryQuizProgress').textContent='Question '+(countryQuiz.index+1)+' / '+countryQuiz.items.length;$('countryQuizScore').textContent='Score: '+countryQuiz.score;
  $('countryQuizPrompt').textContent=countryQuiz.mode==='flag'?'এই পতাকাটি কোন দেশের?':countryQuiz.mode==='language'?'এই দেশের ভাষাটির German নাম কী?':q.en+' — German Land-এর নাম কোনটি?';
- if(countryQuiz.mode==='flag'){
-  $('countryQuizFlag').innerHTML='<img src="https://flagcdn.com/w160/'+q.code.toLowerCase()+'.png" alt="'+q.en+' flag" onerror="this.outerHTML=\\''+q.flag+'\\'">';
- }else if(countryQuiz.mode==='language'){
-  $('countryQuizFlag').innerHTML='<img src="https://flagcdn.com/w160/'+q.code.toLowerCase()+'.png" alt="'+q.en+' flag" onerror="this.outerHTML=\\''+q.flag+'\\'"><div class="language-country-label">'+q.en+' · '+countryLabel(q)+'</div>';
- }else{$('countryQuizFlag').textContent='🌍'}
- $('countryQuizAnswers').innerHTML='';
+ $('countryQuizFlag').innerHTML='';
+  if(countryQuiz.mode==='flag'||countryQuiz.mode==='language'){
+   const flagImg=document.createElement('img');
+   flagImg.src='https://flagcdn.com/w160/'+q.code.toLowerCase()+'.png';
+   flagImg.alt=q.en+' flag';
+   flagImg.onerror=()=>flagImg.replaceWith(document.createTextNode(q.flag));
+   $('countryQuizFlag').appendChild(flagImg);
+   if(countryQuiz.mode==='language'){
+    const countryName=document.createElement('div');countryName.className='language-country-label';
+    countryName.textContent=q.en+' · '+countryLabel(q);$('countryQuizFlag').appendChild(countryName);
+   }
+  }else{$('countryQuizFlag').textContent='🌍'}
+  $('countryQuizAnswers').innerHTML='';
  if(countryQuiz.mode==='language'){
   const correct={de:q.langs[0][0],en:q.langs[0][1]};
   getLanguageChoices(correct).forEach(x=>{const b=document.createElement('button');b.className='country-answer language-answer';const label=document.createElement('span');label.textContent=x.de;const sub=document.createElement('small');sub.textContent=x.en;b.append(label,sub);b.onclick=()=>answerCountry(x.en.toLowerCase(),b,q);$('countryQuizAnswers').appendChild(b)});
