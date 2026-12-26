@@ -430,6 +430,40 @@ body.dark-theme .toast{background:#17483f;border-color:#287d6b;color:#a3f1d7}
  body.dark-theme .dashboard-v4 .dash-daily-note{grid-column:auto}
 }
 
+
+body.dark-theme .country-toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+body.dark-theme .country-toolbar input,body.dark-theme .country-toolbar select{background:#1a2a50;border:1px solid #354a78;color:#eef4ff;border-radius:10px;padding:11px 13px;min-width:180px}
+body.dark-theme .country-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.dark-theme .country-card{display:flex;align-items:center;gap:12px;min-width:0;padding:13px;border:1px solid #30446f;border-radius:13px;background:linear-gradient(145deg,#1c2c53,#172343);box-shadow:0 8px 20px #080f2c40}
+body.dark-theme .country-flag{font-size:30px;line-height:1;flex:0 0 40px;text-align:center}
+body.dark-theme .country-main{min-width:0;flex:1}
+body.dark-theme .country-english{font-size:9px;color:#8ea8d7}
+body.dark-theme .country-card h3{font-size:14px;color:#f0f5ff;margin:3px 0 5px}
+body.dark-theme .country-language{font-size:10px;color:#b9c9e9;line-height:1.5}
+body.dark-theme .country-language small{color:#819ac8}
+body.dark-theme .country-code{font-size:9px;color:#7e98c8;align-self:flex-start}
+body.dark-theme .country-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+body.dark-theme .country-action{border:1px solid #365181;background:linear-gradient(135deg,#1e3c70,#263e79);border-radius:14px;padding:16px;color:#edf5ff;text-align:left;cursor:pointer}
+body.dark-theme .country-action strong{display:block;font-size:14px;margin:7px 0 4px}
+body.dark-theme .country-action small{color:#a8c4ec;font-size:10px}
+body.dark-theme .country-quiz-box{padding:18px;border:1px solid #344a78;border-radius:15px;background:linear-gradient(145deg,#1a2a50,#15213f);margin-top:15px}
+body.dark-theme .country-quiz-top{display:flex;justify-content:space-between;gap:10px;color:#9bb2dd;font-size:11px}
+body.dark-theme .country-quiz-prompt{text-align:center;font-size:19px;font-weight:800;color:#f1f5ff;margin:20px 0 12px}
+body.dark-theme .country-quiz-flag{text-align:center;font-size:76px;line-height:1.2;margin:12px}
+body.dark-theme .country-quiz-answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body.dark-theme .country-answer{border:1px solid #3a5280;background:#21345d;color:#e8f0ff;border-radius:10px;padding:13px;cursor:pointer}
+body.dark-theme .country-answer.correct{border-color:#35bb91;background:#17483f;color:#b6f6df}
+body.dark-theme .country-answer.wrong{border-color:#d86d86;background:#54263b;color:#ffd6e0}
+body.dark-theme .country-answer:disabled{cursor:default;opacity:.95}
+body.dark-theme .country-quiz-feedback{text-align:center;color:#c5d8f8;margin:13px 0;min-height:22px;font-size:12px}
+body.dark-theme .country-quiz-next{display:block;margin:12px auto 0}
+body.dark-theme .country-dashboard-card{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:17px;border:1px solid #365181;border-radius:14px;background:linear-gradient(110deg,#123f79,#253f83)}
+body.dark-theme .country-dashboard-card h3{margin:0 0 5px;color:#fff;font-size:16px}
+body.dark-theme .country-dashboard-card p{margin:0;color:#c2dcff;font-size:10px}
+body.dark-theme .country-dashboard-actions{display:flex;gap:8px;flex-wrap:wrap}
+body.dark-theme .country-dashboard-actions button{background:#ffffff1b;border:1px solid #ffffff55;color:#fff;border-radius:9px;padding:9px 12px;cursor:pointer}
+@media(max-width:760px){body.dark-theme .country-grid{grid-template-columns:1fr}body.dark-theme .country-quiz-answers{grid-template-columns:1fr}body.dark-theme .country-action-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body class="dark-theme">
@@ -443,6 +477,7 @@ body.dark-theme .toast{background:#17483f;border-color:#287d6b;color:#a3f1d7}
   <button data-page="verb"><span class="ico">⚡</span> Verb</button>
   <button data-page="levels"><span class="ico">◈</span> Levels A1–B2</button>
   <button data-page="quiz"><span class="ico">✦</span> Quiz Test</button>
+  <button data-page="countries"><span class="ico">🌍</span> Länder & Sprachen</button>
   <button data-page="add"><span class="ico">＋</span> Add / Bulk</button>
   <button data-page="words"><span class="ico">☷</span> Word List</button>
   <button data-page="backup"><span class="ico">⇩</span> App & Backup</button>
@@ -509,6 +544,7 @@ body.dark-theme .toast{background:#17483f;border-color:#287d6b;color:#a3f1d7}
      <button class="dash-quick-item" onclick="startQuiz('noun')"><span class="quick-icon q-amber"> der </span><span><b>Quiz Vokabular</b><small>Noun ও Article শেখো</small></span><i>↗</i></button>
      <button class="dash-quick-item" onclick="startQuiz('verb')"><span class="quick-icon q-mint">⚡</span><span><b>Quiz Verb</b><small>জার্মান Verb অনুশীলন</small></span><i>↗</i></button>
     </div>
+    <div class="country-dashboard-card"><div><h3>🌍 Länder & Sprachen</h3><p>১৯৫টি দেশের Flag, deutscher Name, English Name ও Sprache শিখো।</p></div><div class="country-dashboard-actions"><button onclick="go('countries')">দেশের তালিকা দেখো ↗</button><button onclick="go('countries');startCountryQuiz('flag')">🏳️ Flag Quiz</button><button onclick="go('countries');startCountryQuiz('name')">Country Quiz</button></div></div>
     <div class="dash-daily-note"><span class="dash-overline">KLEINE SCHRITTE, GROSSE ZIELE</span><div class="daily-quote">„Jeden Tag ein bisschen besser.“</div><p>প্রতিদিনের ছোট অনুশীলনই তোমাকে A1 থেকে B2-এর পথে এগিয়ে নেবে।</p><button onclick="go('words')">Word List দেখো <span>→</span></button></div>
    </div>
   </section>
@@ -554,6 +590,18 @@ body.dark-theme .toast{background:#17483f;border-color:#287d6b;color:#a3f1d7}
    <div class="pagehead"><div><div class="eyebrow">DATA & APP</div><h1>App & Backup</h1><p class="sub">তোমার নিজের যোগ করা শব্দ ও শেখার অগ্রগতি নিরাপদে সংরক্ষণ করো।</p></div></div>
    <div class="grid split"><div class="card form-card"><h3>⇩ Backup Export</h3><p class="sub">Custom শব্দ ও learned status JSON ফাইলে ডাউনলোড করো।</p><button class="btn primary" style="margin-top:18px" onclick="exportBackup()">Download Backup</button></div><div class="card form-card"><h3>⇧ Restore Backup</h3><p class="sub">আগে Export করা JSON ফাইল এখানে Import করো।</p><input type="file" id="importFile" accept=".json,application/json" style="margin:15px 0;color:#aabbd5"><button class="btn" onclick="importBackup()">Import Backup</button></div></div>
    <div class="card form-card" style="margin-top:17px"><h3>অ্যাপ সম্পর্কে</h3><p class="sub" style="line-height:1.9">Deutsch-Bangla Studio একটি বাংলা ভাষাভিত্তিক German vocabulary practice app। এটি ব্রাউজারেই চলে এবং তোমার custom word ও progress এই ডিভাইসের browser storage-এ থাকে। নিয়মিত Backup Export করে রাখবে।</p><button class="btn" style="margin-top:12px" onclick="clearProgress()">শুধু শেখার অগ্রগতি Reset</button></div>
+  </section>
+  <section class="page" id="page-countries">
+   <div class="pagehead"><div><div class="eyebrow">WELT • LÄNDER & SPRACHEN</div><h1>🌍 Länder & Sprachen</h1><p class="sub">বিশ্বের ১৯৫টি দেশের নাম, পতাকা ও ভাষা জার্মান ও ইংরেজিতে শেখো।</p></div><button class="btn" onclick="go('dashboard')">← Dashboard</button></div>
+   <div class="country-action-grid">
+    <button class="country-action" onclick="startCountryQuiz('flag')"><span style="font-size:27px">🏳️</span><strong>Flag Quiz</strong><small>পতাকা দেখে দেশের German নাম বেছে নাও।</small></button>
+    <button class="country-action" onclick="startCountryQuiz('name')"><span style="font-size:27px">🌐</span><strong>Country Name Quiz</strong><small>English দেশের নাম দেখে German নাম বেছে নাও।</small></button>
+   </div>
+   <div class="country-quiz-box hidden" id="countryQuizPlay"><div class="country-quiz-top"><span id="countryQuizProgress">Question 1 / 10</span><b id="countryQuizScore">Score: 0</b></div><div class="country-quiz-prompt" id="countryQuizPrompt"></div><div class="country-quiz-flag" id="countryQuizFlag"></div><div class="country-quiz-answers" id="countryQuizAnswers"></div><div class="country-quiz-feedback" id="countryQuizFeedback"></div><button class="btn primary country-quiz-next hidden" id="countryQuizNext" onclick="nextCountryQuestion()">পরের প্রশ্ন →</button><button class="btn country-quiz-next" onclick="resetCountryQuiz()">Quiz বন্ধ করো</button></div>
+   <div class="country-quiz-box hidden" id="countryQuizResult"><div class="country-quiz-prompt">Quiz Complete!</div><div class="country-quiz-flag">🏆</div><div class="country-quiz-prompt" id="countryQuizFinalScore">0 / 10</div><p class="sub" style="text-align:center" id="countryQuizFinalMessage"></p><button class="btn primary country-quiz-next" onclick="startCountryQuiz(countryQuiz.mode)">আবার খেলো</button><button class="btn country-quiz-next" onclick="resetCountryQuiz()">দেশের তালিকায় ফিরে যাও</button></div>
+   <div class="dash-section-head"><div><span class="dash-overline">195 COUNTRIES</span><h2>Alle Länder der Welt</h2><p>Land • Sprache • Flagge</p></div><span class="dash-date" id="countryCount">195 / 195 Länder</span></div>
+   <div class="country-toolbar"><input id="countrySearch" type="search" placeholder="দেশ বা ভাষা খুঁজুন — English / Deutsch"><select id="countryLanguageFilter"><option value="all">সব ভাষা</option></select></div>
+   <div class="country-grid" id="countryGrid"></div>
   </section>
   <section class="page" id="page-settings">
    <div class="pagehead"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p class="sub">অ্যাপের সাধারণ সেটিংস।</p></div></div>
@@ -608,7 +656,56 @@ $('themeBtn').textContent=savedTheme==='dark'?'☼':'☾';
 $('themeBtn').setAttribute('aria-label',savedTheme==='dark'?'Switch to light theme':'Switch to dark theme');
 $('themeBtn').onclick=()=>{const light=document.body.classList.toggle('light-theme');document.body.classList.toggle('dark-theme',!light);localStorage.setItem('dbs_theme',light?'light':'dark');$('themeBtn').textContent=light?'☾':'☼';$('themeBtn').setAttribute('aria-label',light?'Switch to dark theme':'Switch to light theme');toast(light?'Light theme চালু হয়েছে':'Dark theme চালু হয়েছে')};
 refreshStats();$('learnLevel').value=activeLevel;buildDeck();
-function syncRoute(){const part=decodeURIComponent(location.pathname).split('/').filter(Boolean).join('/');const match=part.match(/^(A1|A2|B1|B2)$/i);if(match){activeLevel=match[1].toUpperCase();localStorage.setItem('dbs_level',activeLevel);$('learnLevel').value=activeLevel;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('selected',x.dataset.level===activeLevel));go('levels',false);return}const page=['dashboard','learn','levels','quiz','add','words','backup','settings'].includes(part)?part:'dashboard';go(page,false)}window.addEventListener('popstate',syncRoute);
+$('countrySearch').addEventListener('input',renderCountries);$('countryLanguageFilter').addEventListener('change',renderCountries);const languageOptions=[...new Map(COUNTRIES.flatMap(c=>c.langs).map(x=>[x[0],x])).values()].sort((a,b)=>a[0].localeCompare(b[0],'de'));languageOptions.forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0]+' ('+x[1]+')';$('countryLanguageFilter').appendChild(o)});renderCountries();
+
+const COUNTRY_CODES=["AF","AL","DZ","AD","AO","AG","AR","AM","AU","AT","AZ","BS","BH","BD","BB","BY","BE","BZ","BJ","BT","BO","BA","BW","BR","BN","BG","BF","BI","CV","KH","CM","CA","CF","TD","CL","CN","CO","KM","CG","CD","CR","CI","HR","CU","CY","CZ","DK","DJ","DM","DO","EC","EG","SV","GQ","ER","EE","SZ","ET","FJ","FI","FR","GA","GM","GE","DE","GH","GR","GD","GT","GN","GW","GY","HT","HN","HU","IS","IN","ID","IR","IQ","IE","IL","IT","JM","JP","JO","KZ","KE","KI","KP","KR","KW","KG","LA","LV","LB","LS","LR","LY","LI","LT","LU","MG","MW","MY","MV","ML","MT","MH","MR","MU","MX","FM","MD","MC","MN","ME","MA","MZ","MM","NA","NR","NP","NL","NZ","NI","NE","NG","MK","NO","OM","PK","PW","PA","PG","PY","PE","PH","PL","PT","QA","RO","RU","RW","KN","LC","VC","WS","SM","ST","SA","SN","RS","SC","SL","SG","SK","SI","SB","SO","ZA","SS","ES","LK","SD","SR","SE","CH","SY","TJ","TZ","TH","TL","TG","TO","TT","TN","TR","TM","TV","UG","UA","AE","GB","US","UY","UZ","VU","VE","VN","YE","ZM","ZW","VA","PS"];
+const COUNTRY_LANGUAGE_CODES=["fa,ps","sq","ar,fr","ca","pt","en","es","hy","en","de","az,az","en","ar","bn","en","be,ru","nl,fr","en","fr","dz","es,qu","bs,bs","en,tn","pt","ms,ms","bg","fr","rn,fr","pt","km","fr,en","en,fr","sg,fr","ar,fr","es","zh","es","ar,zdj","fr","fr","es","fr","hr","es","el,tr","cs","da","fr,ar","en","es","es,qu","ar","es","es,fr","ti,en","et","en,ss","am","en,hif","fi,sv","fr","fr","en","ka","de","en","el","en","es","fr","pt","en","ht,fr","es","hu","is","hi,en","id","fa","ar","en,ga","he,ar","it","en","ja","ar","ru,kk","sw,en","en,gil","ko","ko","ar","ky,ru","lo","lv","ar","st,en","en","ar","de,gsw","lt","fr,lb","mg,fr","en,ny","ms","dv","fr","mt,en","en,mh","ar","fr,en","es","en","ro","fr","mn","sr","ar,fr","pt","my","en","en,na","ne","nl","en,mi","es","fr","en,yo","mk","nb,no","ar","ur,en","pau,en","es","tpi,en","gn,es","es,qu","en,fil","pl","pt","ar","ro","ru","rw,en","en","en","en","sm,en","it","pt","ar","wo,fr","sr,sr","fr,en","en","en,zh","sk","sl","en","so,ar","en","en","es","si,ta","ar,en","nl","sv","de,gsw","ar","tg","sw,en","th","pt,tet","fr","to,en","en","ar,fr","tr","tk","tvl,en","sw,en","uk,ru","ar","en","en","es","uz,uz","bi,en","es","vi","ar","en","sn,en","it","ar"];
+const COUNTRY_ARTICLES=new Set(["CH","TR","UA","SK","CZ","MN","CI","DO","CF","NL","US","AE","MV","BS","PH","SC","KM","SB","MH","KN","LC","VC","GM","VA","IR","IQ","LB","SD","SS","YE","SN","TD","NE","CG","CD","GB"]);
+const countryNameDE=new Intl.DisplayNames(['de'],{type:'region'}),countryNameEN=new Intl.DisplayNames(['en'],{type:'region'});
+const languageNameDE=new Intl.DisplayNames(['de'],{type:'language'}),languageNameEN=new Intl.DisplayNames(['en'],{type:'language'});
+const countryLanguageOverrides={bn:['Bengalisch','Bengali'],gsw:['Schweizerdeutsch','Swiss German'],no:['Norwegisch','Norwegian'],tpi:['Tok Pisin','Tok Pisin'],pau:['Palauisch','Palauan'],tvl:['Tuvaluisch','Tuvaluan'],hif:['Fidschi-Hindi','Fiji Hindi'],zdj:['Komorisch','Comorian']};
+const COUNTRIES=COUNTRY_CODES.map((code,i)=>{
+ const langs=(COUNTRY_LANGUAGE_CODES[i]||'en').split(',').map(lc=>countryLanguageOverrides[lc]||[languageNameDE.of(lc),languageNameEN.of(lc)]).filter(x=>x[0]&&x[1]);
+ const de=code==='PS'?'Palästina':code==='VA'?'Vatikanstadt':countryNameDE.of(code);
+ const en=code==='PS'?'Palestine':code==='VA'?'Vatican City':countryNameEN.of(code);
+ const article=COUNTRY_ARTICLES.has(code)?'die':(['IR','IQ','LB','SD','SS','YE','SN','TD','NE','CG','CD','VA'].includes(code)?'der':code==='GB'?'das':'');
+ return {code,flag:String.fromCodePoint(...[...code].map(c=>c.charCodeAt(0)+127397)),de,en,article,langs};
+});
+let countryQuiz={mode:'flag',items:[],index:0,score:0,locked:false};
+function countryLabel(c){return (c.article?c.article+' ':'')+c.de}
+function renderCountries(){
+ const q=($('countrySearch')?.value||'').trim().toLocaleLowerCase(),lang=$('countryLanguageFilter')?.value||'all';
+ const list=COUNTRIES.filter(c=>(!q||[c.en,c.de,c.code,...c.langs.flatMap(x=>x)].join(' ').toLocaleLowerCase().includes(q))&&(lang==='all'||c.langs.some(x=>x[0]===lang)));
+ $('countryCount').textContent=list.length+' / '+COUNTRIES.length+' Länder';
+ $('countryGrid').innerHTML=list.map(c=>'<article class="country-card"><div class="country-flag">'+c.flag+'</div><div class="country-main"><div class="country-english">'+c.en+'</div><h3>'+countryLabel(c)+'</h3><div class="country-language">'+c.langs.map(x=>'<span>'+x[0]+' <small>('+x[1]+')</small></span>').join(' · ')+'</div></div><span class="country-code">'+c.code+'</span></article>').join('')||'<p class="sub">কোনো দেশ পাওয়া যায়নি।</p>';
+}
+function countryChoices(correct){return [correct,...COUNTRIES.filter(c=>c.code!==correct.code).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5)}
+function startCountryQuiz(mode){
+ countryQuiz={mode,items:[...COUNTRIES].sort(()=>Math.random()-.5).slice(0,10),index:0,score:0,locked:false};
+ $('countryQuizSetup').classList.add('hidden');$('countryQuizPlay').classList.remove('hidden');$('countryQuizResult').classList.add('hidden');renderCountryQuestion();
+}
+function renderCountryQuestion(){
+ const q=countryQuiz.items[countryQuiz.index];countryQuiz.locked=false;
+ $('countryQuizProgress').textContent='Question '+(countryQuiz.index+1)+' / '+countryQuiz.items.length;$('countryQuizScore').textContent='Score: '+countryQuiz.score;
+ $('countryQuizPrompt').textContent=countryQuiz.mode==='flag'?'এই পতাকাটি কোন দেশের?':q.en+' — German নাম কোনটি?';
+ $('countryQuizFlag').textContent=countryQuiz.mode==='flag'?q.flag:'🌍';$('countryQuizAnswers').innerHTML='';
+ countryChoices(q).forEach(c=>{const b=document.createElement('button');b.className='country-answer';b.textContent=countryLabel(c);b.onclick=()=>answerCountry(c.code,b,q);$('countryQuizAnswers').appendChild(b)});
+ $('countryQuizFeedback').textContent='';$('countryQuizNext').classList.add('hidden');
+}
+function answerCountry(code,btn,correct){
+ if(countryQuiz.locked)return;countryQuiz.locked=true;const ok=code===correct.code;if(ok)countryQuiz.score++;
+ [...$('countryQuizAnswers').children].forEach(b=>{if(b.textContent===countryLabel(correct))b.classList.add('correct');b.disabled=true});
+ if(!ok)btn.classList.add('wrong');$('countryQuizFeedback').textContent=ok?'Richtig! সঠিক উত্তর।':'সঠিক উত্তর: '+countryLabel(correct)+' — '+correct.en;
+ $('countryQuizScore').textContent='Score: '+countryQuiz.score;$('countryQuizNext').classList.remove('hidden');$('countryQuizNext').textContent=countryQuiz.index===countryQuiz.items.length-1?'ফলাফল দেখো':'পরের প্রশ্ন →';
+}
+function nextCountryQuestion(){
+ if(countryQuiz.index<countryQuiz.items.length-1){countryQuiz.index++;renderCountryQuestion();return}
+ $('countryQuizPlay').classList.add('hidden');$('countryQuizResult').classList.remove('hidden');$('countryQuizFinalScore').textContent=countryQuiz.score+' / '+countryQuiz.items.length;
+ $('countryQuizFinalMessage').textContent=countryQuiz.score>=8?'Sehr gut! দারুণ করেছ!':countryQuiz.score>=5?'Gut gemacht! আরও একটু অনুশীলন করো।':'Weiter üben! আবার চেষ্টা করো।';
+}
+function resetCountryQuiz(){$('countryQuizSetup').classList.remove('hidden');$('countryQuizPlay').classList.add('hidden');$('countryQuizResult').classList.add('hidden')}
+
+function syncRoute(){const part=decodeURIComponent(location.pathname).split('/').filter(Boolean).join('/');const match=part.match(/^(A1|A2|B1|B2)$/i);if(match){activeLevel=match[1].toUpperCase();localStorage.setItem('dbs_level',activeLevel);$('learnLevel').value=activeLevel;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('selected',x.dataset.level===activeLevel));go('levels',false);return}const page=['dashboard','learn','levels','quiz','add','words','backup','settings','countries'].includes(part)?part:'dashboard';go(page,false)}window.addEventListener('popstate',syncRoute);
 syncRoute();
 </script>
 </body></html>
