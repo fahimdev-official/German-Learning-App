@@ -500,6 +500,13 @@ body.dark-theme #page-countries .country-quiz-mode button.active{background:line
 @media(max-width:1050px){body.dark-theme #page-countries .country-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){body.dark-theme #page-countries .country-grid,body.dark-theme #page-countries .country-action-grid{grid-template-columns:1fr}body.dark-theme #page-countries .country-card{min-height:105px}body.dark-theme #page-countries .country-quiz-answers{grid-template-columns:1fr}}
 
+
+body.dark-theme #page-countries .language-country-label{margin-top:12px;color:#e0ecff;font-size:14px;font-weight:750;letter-spacing:.2px}
+body.dark-theme #page-countries .country-quiz-flag img{display:block;margin:0 auto}
+body.dark-theme #page-countries .language-answer{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-height:68px}
+body.dark-theme #page-countries .language-answer span{font-size:15px;font-weight:750;color:#f1f6ff}
+body.dark-theme #page-countries .language-answer small{font-size:11px;color:#a9c4ed}
+
 </style>
 </head>
 <body class="dark-theme">
@@ -718,19 +725,42 @@ function startCountryQuiz(mode){
  countryQuiz={mode,items:[...COUNTRIES].sort(()=>Math.random()-.5).slice(0,10),index:0,score:0,locked:false};
  $('countryQuizPlay').classList.remove('hidden');$('countryQuizResult').classList.add('hidden');renderCountryQuestion();
 }
+function getLanguageChoices(correct){
+ const all=COUNTRIES.flatMap(c=>c.langs.map(x=>({de:x[0],en:x[1]})));
+ const unique=[...new Map(all.filter(x=>x.de&&x.en).map(x=>[x.en.toLowerCase(),x])).values()];
+ const distractors=unique.filter(x=>x.en.toLowerCase()!==correct.en.toLowerCase()).sort(()=>Math.random()-.5).slice(0,3);
+ return [correct,...distractors].sort(()=>Math.random()-.5);
+}
 function renderCountryQuestion(){
  const q=countryQuiz.items[countryQuiz.index];countryQuiz.locked=false;
  $('countryQuizProgress').textContent='Question '+(countryQuiz.index+1)+' / '+countryQuiz.items.length;$('countryQuizScore').textContent='Score: '+countryQuiz.score;
- $('countryQuizPrompt').textContent=countryQuiz.mode==='flag'?'এই পতাকাটি কোন দেশের?':countryQuiz.mode==='language'?'এই English ভাষাটির German নাম কোনটি?':q.en+' — German Land-এর নাম কোনটি?';
- $('countryQuizFlag').innerHTML=countryQuiz.mode==='flag'?'<img src="https://flagcdn.com/w160/'+q.code.toLowerCase()+'.png" alt="'+q.en+' flag" onerror="this.outerHTML=\''+q.flag+'\'">':countryQuiz.mode==='language'?'🗣️':'🌍';
+ $('countryQuizPrompt').textContent=countryQuiz.mode==='flag'?'এই পতাকাটি কোন দেশের?':countryQuiz.mode==='language'?'এই দেশের ভাষাটির German নাম কী?':q.en+' — German Land-এর নাম কোনটি?';
+ if(countryQuiz.mode==='flag'){
+  $('countryQuizFlag').innerHTML='<img src="https://flagcdn.com/w160/'+q.code.toLowerCase()+'.png" alt="'+q.en+' flag" onerror="this.outerHTML=\\''+q.flag+'\\'">';
+ }else if(countryQuiz.mode==='language'){
+  $('countryQuizFlag').innerHTML='<img src="https://flagcdn.com/w160/'+q.code.toLowerCase()+'.png" alt="'+q.en+' flag" onerror="this.outerHTML=\\''+q.flag+'\\'"><div class="language-country-label">'+q.en+' · '+countryLabel(q)+'</div>';
+ }else{$('countryQuizFlag').textContent='🌍'}
  $('countryQuizAnswers').innerHTML='';
- countryChoices(q).forEach(c=>{const b=document.createElement('button');b.className='country-answer';const img=document.createElement('img');img.className='answer-flag';img.src='https://flagcdn.com/w80/'+c.code.toLowerCase()+'.png';img.alt=c.en+' flag';img.onerror=()=>img.remove();b.appendChild(img);const label=document.createElement('span');label.textContent=countryQuiz.mode==='language'?c.langs.map(x=>x[0]).join(' / '):countryLabel(c);b.appendChild(label);b.onclick=()=>answerCountry(c.code,b,q);$('countryQuizAnswers').appendChild(b)});
+ if(countryQuiz.mode==='language'){
+  const correct={de:q.langs[0][0],en:q.langs[0][1]};
+  getLanguageChoices(correct).forEach(x=>{const b=document.createElement('button');b.className='country-answer language-answer';const label=document.createElement('span');label.textContent=x.de;const sub=document.createElement('small');sub.textContent=x.en;b.append(label,sub);b.onclick=()=>answerCountry(x.en.toLowerCase(),b,q);$('countryQuizAnswers').appendChild(b)});
+ }else{
+  countryChoices(q).forEach(c=>{const b=document.createElement('button');b.className='country-answer';const img=document.createElement('img');img.className='answer-flag';img.src='https://flagcdn.com/w80/'+c.code.toLowerCase()+'.png';img.alt=c.en+' flag';img.onerror=()=>img.remove();b.appendChild(img);const label=document.createElement('span');label.textContent=countryLabel(c);b.appendChild(label);b.onclick=()=>answerCountry(c.code,b,q);$('countryQuizAnswers').appendChild(b)});
+ }
  $('countryQuizFeedback').textContent='';$('countryQuizNext').classList.add('hidden');
 }
-function answerCountry(code,btn,correct){
- if(countryQuiz.locked)return;countryQuiz.locked=true;const ok=code===correct.code;if(ok)countryQuiz.score++;
- [...$('countryQuizAnswers').children].forEach(b=>{if(b.querySelector('span')?.textContent===(countryQuiz.mode==='language'?correct.langs.map(x=>x[0]).join(' / '):countryLabel(correct)))b.classList.add('correct');b.disabled=true});
- if(!ok)btn.classList.add('wrong');$('countryQuizFeedback').textContent=ok?'Richtig! সঠিক উত্তর।':countryQuiz.mode==='language'?'সঠিক উত্তর: '+correct.langs.map(x=>x[0]+' ('+x[1]+')').join(', '):'সঠিক উত্তর: '+countryLabel(correct)+' — '+correct.en;
+function answerCountry(answer,btn,correct){
+ if(countryQuiz.locked)return;countryQuiz.locked=true;
+ const languageMode=countryQuiz.mode==='language';
+ const right=languageMode?correct.langs[0][1].toLowerCase():correct.code;
+ const ok=answer===right;if(ok)countryQuiz.score++;
+ [...$('countryQuizAnswers').children].forEach(b=>{
+  const value=languageMode?b.querySelector('small')?.textContent?.toLowerCase():null;
+  const isCorrect=languageMode?value===right:b.querySelector('span')?.textContent===countryLabel(correct);
+  if(isCorrect)b.classList.add('correct');b.disabled=true;
+ });
+ if(!ok)btn.classList.add('wrong');
+ $('countryQuizFeedback').textContent=ok?'Richtig! সঠিক উত্তর।':languageMode?'সঠিক উত্তর: '+correct.langs[0][0]+' ('+correct.langs[0][1]+')':'সঠিক উত্তর: '+countryLabel(correct)+' — '+correct.en;
  $('countryQuizScore').textContent='Score: '+countryQuiz.score;$('countryQuizNext').classList.remove('hidden');$('countryQuizNext').textContent=countryQuiz.index===countryQuiz.items.length-1?'ফলাফল দেখো':'পরের প্রশ্ন →';
 }
 function nextCountryQuestion(){
