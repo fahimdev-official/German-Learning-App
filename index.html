@@ -619,6 +619,34 @@ img,video,canvas,svg{max-width:100%}
 }
 
 
+
+/* Readability pass + German levels directly on dashboard */
+body{font-family:'Hind Siliguri',Inter,sans-serif!important;font-size:16px}
+button,input,select,textarea{font-family:'Hind Siliguri',Inter,sans-serif}
+.nav button{font-size:15px!important}
+.greeting h2{font-size:22px!important}.greeting p{font-size:14px!important}
+.pagehead h1{font-size:30px!important}.sub,.pagehead .sub{font-size:15px!important;line-height:1.65}
+.btn{font-size:14px!important;padding:11px 17px}
+.dash-heading{margin-bottom:20px}.shot-greeting h1{font-size:31px!important}.shot-greeting p{font-size:15px!important}
+.dash-stat small{font-size:13px!important}.dash-stat strong{font-size:28px!important}
+.rank-progress-title{font-size:14px!important}.rank-progress small,.rank-next,.rank-task small{font-size:13px!important}.rank-task b{font-size:15px!important}.rank-task strong{font-size:18px!important}
+.feature-banner-copy small{font-size:13px!important}.feature-banner-copy h2{font-size:30px!important}.feature-banner-copy p{font-size:15px!important}.feature-banner-copy button{font-size:14px!important}
+.dash-event b{font-size:14px!important}.dash-event small{font-size:12px!important}.dash-event strong{font-size:12px!important}
+.dashboard-levels{margin-top:24px;padding:22px;background:#fff;border:1px solid #e4eaf5;border-radius:19px;box-shadow:0 12px 30px rgba(31,48,82,.055)}
+.dashboard-level-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:17px}
+.dashboard-level-kicker{font-size:12px;letter-spacing:1.2px;font-weight:800;color:#596ce2}
+.dashboard-level-heading h2{font-size:24px;margin:5px 0;color:#1a2742}
+.dashboard-level-heading p{font-size:15px;margin:0;color:#75839d}
+.dashboard-all-levels{border:1px solid #dce3f1;background:#f4f6ff;color:#4e5fd1;border-radius:11px;padding:11px 14px;font-size:14px;font-weight:700;white-space:nowrap}
+.dashboard-level-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.dashboard-level-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;text-align:left;padding:17px;border:1px solid #e5eaf5;border-radius:15px;background:linear-gradient(145deg,#f9faff,#fff);color:#263450;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.dashboard-level-card:hover{transform:translateY(-3px);border-color:#9da9f1;box-shadow:0 10px 22px rgba(83,104,232,.12)}
+.dashboard-level-icon{font-size:22px;margin-bottom:5px}.dashboard-level-card strong{font-size:29px;line-height:1.15;color:#5368e8}.dashboard-level-card b{font-size:15px}.dashboard-level-card small{font-size:13px;color:#7b879d}.dashboard-level-action{font-size:13px;font-weight:700;color:#596ce2;margin-top:9px}
+.level-a2 .dashboard-level-icon,.level-a2 strong{color:#8b63d5}.level-b1 .dashboard-level-icon,.level-b1 strong{color:#159b78}.level-b2 .dashboard-level-icon,.level-b2 strong{color:#c88a30}
+.dark-theme .dashboard-levels{background:#121e34;border-color:#293a59}.dark-theme .dashboard-level-heading h2,.dark-theme .dashboard-level-card{color:#edf3ff}.dark-theme .dashboard-level-heading p,.dark-theme .dashboard-level-card small{color:#aab6d0}.dark-theme .dashboard-level-card{background:linear-gradient(145deg,#172640,#121e34);border-color:#30415f}.dark-theme .dashboard-all-levels{background:#1b2b49;border-color:#3b4f77;color:#b9c5ff}
+@media(max-width:900px){.dashboard-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){body{font-size:16px}.pagehead h1{font-size:25px!important}.shot-greeting h1{font-size:26px!important}.dash-stat small{font-size:12px!important}.dash-event b{font-size:13px!important}.dashboard-levels{padding:15px}.dashboard-level-heading{align-items:flex-start;flex-direction:column}.dashboard-level-heading h2{font-size:21px}.dashboard-level-grid{gap:9px}.dashboard-level-card{padding:13px}.dashboard-level-card strong{font-size:26px}.dashboard-level-card b{font-size:14px}.dashboard-level-card small,.dashboard-level-action{font-size:12px}}
+
 </style>
 </head>
 <body class="dark-theme">
@@ -679,6 +707,15 @@ img,video,canvas,svg{max-width:100%}
      <div class="dash-event"><span class="event-thumb event-quiz">✦</span><div><b>German practice quiz</b><small>Check what you remember</small></div><strong onclick="go('quiz')">START &nbsp; ↗</strong></div>
      <div class="dash-event"><span class="event-thumb event-ai">✧</span><div><b>AI German Tutor</b><small>Translate, write, and ask questions</small></div><strong onclick="go('smart')">OPEN &nbsp; ↗</strong></div>
     </div></div></div>
+   <section class="dashboard-levels">
+    <div class="dashboard-level-heading"><div><span class="dashboard-level-kicker">DEIN DEUTSCH • A1 BIS B2</span><h2>Choose your German level</h2><p>তোর বর্তমান Level বেছে নিয়ে শেখা শুরু কর।</p></div><button class="dashboard-all-levels" onclick="go('levels')">সব Level দেখো ↗</button></div>
+    <div class="dashboard-level-grid">
+     <button class="dashboard-level-card level-a1" onclick="setLevel('A1');go('levels')"><span class="dashboard-level-icon">🌱</span><strong>A1</strong><b>Beginner</b><small>একদম শুরু</small><span class="dashboard-level-action">শুরু করো →</span></button>
+     <button class="dashboard-level-card level-a2" onclick="setLevel('A2');go('levels')"><span class="dashboard-level-icon">🌿</span><strong>A2</strong><b>Elementary</b><small>প্রাথমিক স্তর</small><span class="dashboard-level-action">চালিয়ে যাও →</span></button>
+     <button class="dashboard-level-card level-b1" onclick="setLevel('B1');go('levels')"><span class="dashboard-level-icon">🚀</span><strong>B1</strong><b>Intermediate</b><small>মধ্যম স্তর</small><span class="dashboard-level-action">চালিয়ে যাও →</span></button>
+     <button class="dashboard-level-card level-b2" onclick="setLevel('B2');go('levels')"><span class="dashboard-level-icon">🏆</span><strong>B2</strong><b>Upper Intermediate</b><small>উচ্চ মধ্যম স্তর</small><span class="dashboard-level-action">চালিয়ে যাও →</span></button>
+    </div>
+   </section>
    <div class="dash-hidden-data" aria-hidden="true"><span id="totalWords">0</span><span id="currentLevelName">A1 - Beginner</span><span id="customTotal">0</span><span id="progressPct">0%</span><span id="progressText"></span><span id="progressLabel">0%</span><i id="overallBar"></i><i id="progressLine"></i></div>
   </section>
   <section class="page" id="page-levels">
