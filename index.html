@@ -507,6 +507,11 @@ body.dark-theme #page-countries .language-answer{display:flex;flex-direction:col
 body.dark-theme #page-countries .language-answer span{font-size:15px;font-weight:750;color:#f1f6ff}
 body.dark-theme #page-countries .language-answer small{font-size:11px;color:#a9c4ed}
 
+
+/* Smart Assistant */
+.smart-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}.smart-card{padding:20px;min-width:0}.smart-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.smart-tab{border:1px solid #3b5278;background:#142541;color:#c7d7f3;border-radius:10px;padding:9px 13px}.smart-tab.active{background:linear-gradient(100deg,#397ff1,#5148df);color:#fff;border-color:transparent}.smart-directions{display:flex;align-items:center;gap:10px;margin-bottom:16px}.smart-directions select{flex:1;min-width:0;background:#0c1729;color:#edf3ff;border:1px solid #2b3d5d;border-radius:10px;padding:11px}.smart-label{display:block;font-size:12px;color:#aebdd4;margin-bottom:8px}.smart-card textarea{width:100%;resize:vertical;min-height:145px;background:#0c1729;color:#edf3ff;border:1px solid #2b3d5d;border-radius:12px;padding:13px;outline:none;line-height:1.65}.smart-card textarea:focus{border-color:#6598ff;box-shadow:0 0 0 3px #4388ff20}.umlaut-row{display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin:12px 0}.umlaut-row span{font-size:11px;color:#91a2bf;margin-right:3px}.umlaut-row button{min-width:35px;padding:7px 9px;border:1px solid #38537b;border-radius:8px;background:#1a2e50;color:#fff;font-weight:700}.smart-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.smart-status{font-size:12px;color:#91a2bf;min-height:20px}.smart-result-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.smart-result-head h3{margin:0}.smart-result-head>div{display:flex;gap:7px}.smart-result{white-space:pre-wrap;overflow-wrap:anywhere;min-height:240px;margin-top:17px;padding:16px;border:1px solid #2b3d5d;border-radius:13px;background:#0c1729;color:#e8f0ff;line-height:1.8;font-family:'Hind Siliguri',Inter,sans-serif}.smart-tip{margin-top:15px;padding:13px;border-radius:12px;background:#142541;border:1px solid #2b4268}.smart-tip b{font-size:12px}.smart-tip p,.smart-info p{font-size:12px;color:#a9b9d2;line-height:1.7;margin:6px 0 0}.smart-info{padding:15px;margin-top:16px}.smart-info code{color:#9ec2ff}.smart-info p{margin-top:5px}
+@media(max-width:900px){.smart-grid{grid-template-columns:1fr}}@media(max-width:760px){.smart-card{padding:15px}.smart-result-head{align-items:flex-start;flex-direction:column}.smart-directions{flex-wrap:wrap}.smart-directions select{min-width:38%}}
+
 </style>
 </head>
 <body class="dark-theme">
@@ -522,6 +527,7 @@ body.dark-theme #page-countries .language-answer small{font-size:11px;color:#a9c
   <button data-page="levels"><span class="ico">◈</span> Levels A1–B2</button>
   <button data-page="quiz"><span class="ico">✦</span> Quiz Test</button>
   <button data-page="countries"><span class="ico">🌍</span> Länder & Sprachen</button>
+  <button data-page="smart"><span class="ico">✦</span> Smart Assistant</button>
   <button data-page="add"><span class="ico">＋</span> Add / Bulk</button>
   <button data-page="words"><span class="ico">☷</span> Word List</button>
   <button data-page="backup"><span class="ico">⇩</span> App & Backup</button>
@@ -656,6 +662,27 @@ body.dark-theme #page-countries .language-answer small{font-size:11px;color:#a9c
    <div class="dash-section-head"><div><span class="dash-overline">195 COUNTRIES</span><h2>Alle Länder der Welt</h2><p>Land • Sprache • Flagge</p></div><span class="dash-date" id="countryCount">195 / 195 Länder</span></div>
    <div class="country-toolbar"><input id="countrySearch" type="search" placeholder="দেশ বা ভাষা খুঁজুন — English / Deutsch"><select id="countryLanguageFilter"><option value="all">সব ভাষা</option></select></div>
    <div class="country-grid" id="countryGrid"></div>
+  </section>
+
+  <section class="page" id="page-smart">
+   <div class="pagehead"><div><div class="eyebrow">DEUTSCH • BANGLA • AI</div><h1>German Smart Assistant</h1><p class="sub">অনুবাদ, উচ্চারণ, ভয়েস প্র্যাকটিস ও AI Writing — এক জায়গায়।</p></div><span class="pill">SMART STUDIO</span></div>
+   <div class="smart-grid">
+    <div class="card smart-card">
+     <div class="smart-tabs"><button class="smart-tab active" data-smart-mode="translate">অনুবাদ</button><button class="smart-tab" data-smart-mode="write">AI Writing</button><button class="smart-tab" data-smart-mode="ask">প্রশ্ন করো</button></div>
+     <div class="smart-directions"><select id="smartFrom"><option value="German">Deutsch (German)</option><option value="Bengali">বাংলা (Bengali)</option></select><span>⇄</span><select id="smartTo"><option value="Bengali">বাংলা (Bengali)</option><option value="German">Deutsch (German)</option></select></div>
+     <label class="smart-label" for="smartInput">তোমার লেখা</label>
+     <textarea id="smartInput" rows="6" placeholder="এখানে German বা বাংলা লিখো…"></textarea>
+     <div class="umlaut-row" aria-label="German special characters"><span>German letters:</span><button type="button" data-char="ä">ä</button><button type="button" data-char="ö">ö</button><button type="button" data-char="ü">ü</button><button type="button" data-char="Ä">Ä</button><button type="button" data-char="Ö">Ö</button><button type="button" data-char="Ü">Ü</button><button type="button" data-char="ß">ß</button></div>
+     <div class="smart-actions"><button class="btn primary" id="smartRun">✨ AI দিয়ে করো</button><button class="btn" id="smartMic">🎙️ কথা বলো</button><button class="btn" id="smartClear">Clear</button></div>
+     <p class="smart-status" id="smartStatus" aria-live="polite">লিখে AI দিয়ে করো চাপো, অথবা মাইক্রোফোন ব্যবহার করো।</p>
+    </div>
+    <div class="card smart-card">
+     <div class="smart-result-head"><h3 id="smartResultTitle">ফলাফল</h3><div><button class="btn" id="smartSpeak" disabled>🔊 শুনো</button><button class="btn" id="smartCopy" disabled>Copy</button></div></div>
+     <div id="smartResult" class="smart-result">এখানে অনুবাদ, ব্যাখ্যা বা AI লেখা দেখা যাবে।</div>
+     <div class="smart-tip"><b>উচ্চারণ ও ভয়েস</b><p>German লেখা থাকলে 🔊 চাপলে browser-এর German voice দিয়ে পড়বে। মাইক্রোফোনের জন্য Chrome permission লাগতে পারে।</p></div>
+    </div>
+   </div>
+   <div class="card smart-info"><b>🔐 AI নিরাপত্তা</b><p>AI Writing চালাতে Vercel project-এ <code>GEMINI_API_KEY</code> Environment Variable যোগ করতে হবে। API key কখনো এই পেজে বা GitHub-এ রাখা হয় না।</p></div>
   </section>
   <section class="page" id="page-settings">
    <div class="pagehead"><div><div class="eyebrow">PREFERENCES</div><h1>Settings</h1><p class="sub">অ্যাপের সাধারণ সেটিংস।</p></div></div>
@@ -808,7 +835,19 @@ $('adjOnlyUnlearned').onchange=()=>{adjIndex=0;renderAdjectives()};$('adjPreviou
 refreshStats();$('learnLevel').value=activeLevel;buildDeck();
 $('countrySearch').addEventListener('input',renderCountries);$('countryLanguageFilter').addEventListener('change',renderCountries);const languageOptions=[...new Map(COUNTRIES.flatMap(c=>c.langs).map(x=>[x[0],x])).values()].sort((a,b)=>a[0].localeCompare(b[0],'de'));languageOptions.forEach(x=>{const o=document.createElement('option');o.value=x[0];o.textContent=x[0]+' ('+x[1]+')';$('countryLanguageFilter').appendChild(o)});renderCountries();
 
-function syncRoute(){const part=decodeURIComponent(location.pathname).split('/').filter(Boolean).join('/');const match=part.match(/^(A1|A2|B1|B2)$/i);if(match){activeLevel=match[1].toUpperCase();localStorage.setItem('dbs_level',activeLevel);$('learnLevel').value=activeLevel;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('selected',x.dataset.level===activeLevel));go('levels',false);return}const page=['dashboard','learn','levels','quiz','add','words','backup','settings','countries','adjectives'].includes(part)?part:'dashboard';go(page,false)}window.addEventListener('popstate',syncRoute);
+
+/* Smart Assistant: browser voice + secure server-side Gemini endpoint */
+let smartMode='translate',smartRecognition=null,smartLastResult='';
+function setSmartMode(mode){smartMode=mode;document.querySelectorAll('.smart-tab').forEach(b=>b.classList.toggle('active',b.dataset.smartMode===mode));$('smartResultTitle').textContent=mode==='write'?'AI Writing':mode==='ask'?'AI উত্তর':'অনুবাদ';$('smartInput').placeholder=mode==='write'?'যে লেখা তৈরি বা সংশোধন করতে চাও তা বলো…':mode==='ask'?'জার্মান বা বাংলা বিষয়ে প্রশ্ন লিখো…':'এখানে German বা বাংলা লিখো…';}
+document.querySelectorAll('.smart-tab').forEach(b=>b.addEventListener('click',()=>setSmartMode(b.dataset.smartMode)));
+function insertSmartChar(ch){const el=$('smartInput'),start=el.selectionStart??el.value.length,end=el.selectionEnd??start;el.setRangeText(ch,start,end,'end');el.focus()}
+document.querySelectorAll('[data-char]').forEach(b=>b.addEventListener('click',()=>insertSmartChar(b.dataset.char)));
+function speakSmartResult(){const txt=smartLastResult;if(!txt)return;if(!('speechSynthesis'in window)){toast('এই browser-এ voice playback নেই');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang=/[äöüßÄÖÜ]/.test(txt)||$('smartTo').value==='German'?'de-DE':'bn-BD';u.rate=.88;speechSynthesis.speak(u)}
+async function runSmartAssistant(){const input=$('smartInput').value.trim();if(!input){$('smartStatus').textContent='আগে কিছু লিখো বা মাইক্রোফোনে বলো।';return}$('smartRun').disabled=true;$('smartStatus').textContent='AI কাজ করছে…';$('smartResult').textContent='একটু অপেক্ষা করো…';try{const res=await fetch('/api/assistant',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode:smartMode,text:input,from:$('smartFrom').value,to:$('smartTo').value})});const data=await res.json().catch(()=>({}));if(!res.ok)throw new Error(data.error||'AI request failed ('+res.status+')');smartLastResult=data.result||'';$('smartResult').textContent=smartLastResult||'কোনো ফলাফল পাওয়া যায়নি।';$('smartSpeak').disabled=!smartLastResult;$('smartCopy').disabled=!smartLastResult;$('smartStatus').textContent='সম্পন্ন ✓';}catch(e){$('smartResult').textContent=e.message.includes('GEMINI_API_KEY')?'AI চালু করতে Vercel → Project Settings → Environment Variables-এ GEMINI_API_KEY যোগ করো।':'সমস্যা হয়েছে: '+e.message;$('smartStatus').textContent='AI সংযোগ সম্পন্ন হয়নি।'}finally{$('smartRun').disabled=false}}
+function startSmartMic(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('smartStatus').textContent='Speech recognition এই browser-এ নেই। Desktop Chrome ব্যবহার করে microphone permission দাও।';return}try{if(smartRecognition)smartRecognition.stop();smartRecognition=new SR();smartRecognition.lang=$('smartFrom').value==='German'?'de-DE':'bn-BD';smartRecognition.interimResults=false;smartRecognition.maxAlternatives=1;smartRecognition.onresult=e=>{$('smartInput').value=e.results[0][0].transcript;$('smartStatus').textContent='কথা লেখা হয়েছে। চাইলে এখন AI দিয়ে করো চাপো।'};smartRecognition.onerror=e=>{$('smartStatus').textContent='মাইক্রোফোন সমস্যা: '+e.error};smartRecognition.start();$('smartStatus').textContent='শুনছি… এখন বলো।'}catch(e){$('smartStatus').textContent='মাইক্রোফোন চালু করা যায়নি।'}}
+$('smartRun').addEventListener('click',runSmartAssistant);$('smartMic').addEventListener('click',startSmartMic);$('smartSpeak').addEventListener('click',speakSmartResult);$('smartCopy').addEventListener('click',()=>{if(smartLastResult)navigator.clipboard?.writeText(smartLastResult).then(()=>toast('কপি হয়েছে')).catch(()=>toast('কপি করা যায়নি'))});$('smartClear').addEventListener('click',()=>{$('smartInput').value='';$('smartResult').textContent='এখানে অনুবাদ, ব্যাখ্যা বা AI লেখা দেখা যাবে।';smartLastResult='';$('smartSpeak').disabled=true;$('smartCopy').disabled=true;$('smartStatus').textContent='লেখা মুছে ফেলা হয়েছে।'});
+
+function syncRoute(){const part=decodeURIComponent(location.pathname).split('/').filter(Boolean).join('/');const match=part.match(/^(A1|A2|B1|B2)$/i);if(match){activeLevel=match[1].toUpperCase();localStorage.setItem('dbs_level',activeLevel);$('learnLevel').value=activeLevel;document.querySelectorAll('.level').forEach(x=>x.classList.toggle('selected',x.dataset.level===activeLevel));go('levels',false);return}const page=['dashboard','learn','levels','quiz','add','words','backup','settings','countries','adjectives','smart'].includes(part)?part:'dashboard';go(page,false)}window.addEventListener('popstate',syncRoute);
 syncRoute();
 </script>
 </body></html>
