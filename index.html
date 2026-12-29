@@ -670,24 +670,6 @@ button,input,select,textarea{font-family:'Hind Siliguri',Inter,sans-serif}
 .slide-stage{min-height:260px;aspect-ratio:16/7;max-height:480px;background:#080f1e;border:1px solid #2a3c5c;border-radius:15px;overflow:hidden;display:grid;place-items:center;position:relative}.slide-stage img{width:100%;height:100%;object-fit:contain;display:block}.slide-empty{display:grid;gap:9px;place-items:center;text-align:center;color:#9aacc8;padding:25px}.slide-empty div{font-size:42px;color:#6e9dff}.slide-empty b{color:#eaf1ff}.slide-empty span{font-size:12px}.slide-controls{display:flex;align-items:center;justify-content:center;gap:17px;margin:13px 0 20px}.slide-controls span{font-size:12px;color:#a9b9d2;min-width:55px;text-align:center;font-variant-numeric:tabular-nums}
 .slide-audio-area{border-top:1px solid #263653;padding-top:16px}.slide-audio-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.slide-audio-heading b{font-size:14px}.slide-audio-heading small,.slide-note{font-size:11px;color:#91a2bf}.slide-audio-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.slide-audio-slot{padding:13px;border:1px solid #2a3d5d;border-radius:13px;background:#101c30;min-width:0}.slide-audio-slot b{font-size:12px;display:block;margin-bottom:10px}.slide-audio-actions{display:flex;gap:6px;flex-wrap:wrap}.slide-audio-actions button,.slide-audio-actions label{font-size:11px;padding:8px 9px;border-radius:9px}.slide-audio-actions label{border:1px solid #3a5277;background:#172742;cursor:pointer}.slide-audio-actions input{display:none}.slide-audio-status{display:block;color:#91a2bf;font-size:10px;margin-top:8px;overflow-wrap:anywhere}.slide-audio-slot audio{width:100%;height:32px;margin-top:8px}.slide-source-row{display:flex;align-items:center;gap:9px;margin-top:15px;flex-wrap:wrap}.slide-source-row label{font-size:11px;color:#aebdd4}.slide-source-row input{flex:1;min-width:180px;background:#0c1729;border:1px solid #2b3d5d;border-radius:9px;padding:10px;color:#e9f0ff}.slide-note{line-height:1.6;margin:10px 0 0}
 @media(max-width:760px){.my-slides{padding:15px}.my-slides-head{align-items:flex-start;flex-direction:column}.slide-stage{aspect-ratio:4/3;min-height:190px}.slide-audio-grid{grid-template-columns:1fr}.slide-audio-heading{align-items:flex-start;flex-direction:column}.slide-controls{gap:9px}.slide-source-row{align-items:stretch;flex-direction:column}.slide-source-row input{width:100%}}
-</style><style id="personal-image-slider-style">
-#personalImageSlider{padding:22px;margin:0 0 25px;background:linear-gradient(145deg,#121e34,#0d1729);border:1px solid #293b5b;border-radius:19px;box-shadow:0 18px 50px #0004;color:#edf3ff}
-#personalImageSlider .my-slides-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:17px}
-#personalImageSlider h2{font-size:20px;margin:5px 0}#personalImageSlider p{color:#aab8d0;font-size:12px}
-#personalImageSlider .slide-head-actions{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
-#personalImageSlider .slide-upload-label{display:inline-flex;align-items:center;cursor:pointer}#slideImageInput{display:none}
-#personalImageSlider .slide-stage{min-height:260px;aspect-ratio:16/7;max-height:480px;background:#080f1e;border:1px solid #2a3c5c;border-radius:15px;overflow:hidden;display:grid;place-items:center}
-#personalImageSlider .slide-stage img{width:100%;height:100%;object-fit:contain;display:block}
-#personalImageSlider .slide-empty{display:grid;gap:9px;place-items:center;text-align:center;color:#9aacc8;padding:25px}
-#personalImageSlider .slide-empty div{font-size:42px;color:#6e9dff}#personalImageSlider .slide-empty b{color:#eaf1ff}
-#personalImageSlider .slide-controls{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin:14px 0}
-#personalImageSlider .slide-controls span{font-size:12px;color:#c3cde0;min-width:55px;text-align:center}
-#personalImageSlider .slide-upload-preview{padding:14px;margin:0 0 15px;border:1px solid #304363;border-radius:13px;background:#101c30}
-#personalImageSlider .slide-preview-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-#personalImageSlider .slide-preview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(90px,1fr));gap:9px;max-height:210px;overflow:auto}
-#personalImageSlider .slide-preview-grid img{width:100%;height:82px;object-fit:cover;border-radius:9px;border:1px solid #405577}
-#personalImageSlider .slide-note{line-height:1.6;margin:10px 0 0;color:#9aacc8}
-@media(max-width:760px){#personalImageSlider{padding:15px}#personalImageSlider .my-slides-head{align-items:flex-start;flex-direction:column}#personalImageSlider .slide-stage{aspect-ratio:4/3;min-height:190px}#personalImageSlider .slide-controls{gap:8px}}
 </style></head>
 <body class="dark-theme">
 <div class="app">
@@ -730,15 +712,7 @@ button,input,select,textarea{font-family:'Hind Siliguri',Inter,sans-serif}
 
 
   <section class="page active screenshot-dashboard" id="page-dashboard">
-  <section class="my-slides card" id="personalImageSlider">
-   <div class="my-slides-head"><div><span class="eyebrow">PERSONAL GALLERY</span><h2>🖼️ আমার Image Slider</h2><p>ইচ্ছামতো ছবি Upload করো, তারপর OK চাপলে Slider তৈরি হবে।</p></div>
-    <div class="slide-head-actions"><label class="btn primary slide-upload-label" for="slideImageInput">＋ ছবি Upload<input id="slideImageInput" type="file" accept="image/*" multiple></label><button class="btn success" id="slideConfirmBtn" type="button" disabled>✓ OK — Slider তৈরি</button></div>
-   </div>
-   <div class="slide-upload-preview hidden" id="slideUploadPreview"><div class="slide-preview-head"><b id="slidePendingCount">0টি ছবি বাছাই করা হয়েছে</b><button class="btn" id="slideClearPending" type="button">বাতিল</button></div><div class="slide-preview-grid" id="slidePreviewGrid"></div></div>
-   <div class="slide-stage" id="slideStage"><div class="slide-empty"><div>▧</div><b>এখনো কোনো ছবি যোগ করা হয়নি</b><span>ছবি Upload করে OK চাপো।</span></div></div>
-   <div class="slide-controls"><button class="btn" id="slidePrev" type="button" disabled>← Previous</button><span id="slideCounter">0 / 0</span><button class="btn" id="slideNext" type="button" disabled>Next →</button><button class="btn" id="slideDeleteBtn" type="button" disabled>🗑 এই ছবি মুছো</button></div>
-   <p class="slide-note">তোমার তৈরি Slider এই browser-এ সংরক্ষিত থাকবে। একসাথে অনেক ছবি নির্বাচন করা যাবে।</p>
-  </section>
+  
    <div class="dash-heading"><div class="shot-greeting"><h1>Welcome, <span>Learner</span></h1><p>Your German learning overview</p></div><button class="period-select">▣ &nbsp; This month &nbsp;⌄</button></div>
    <div class="dash-layout">
     <div class="dash-rank card"><div class="rank-medal"><div class="rank-orbit"><span>✦</span></div><b>Beginner</b></div>
@@ -1076,26 +1050,6 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 
 
 
-/* Personal Image Slider: multi-upload, confirm-to-build, IndexedDB persistence */
-(()=>{
- const DB='dbs_personal_slides_v1',STORE='slides';let db=null,slides=[],index=0,pending=[],previewUrls=[];
- const el=id=>document.getElementById(id);
- const request=(req)=>new Promise((resolve,reject)=>{req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
- function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
- function allSlides(){return request(db.transaction(STORE,'readonly').objectStore(STORE).getAll()).then(a=>a.sort((x,y)=>x.order-y.order))}
- function saveSlide(item){return request(db.transaction(STORE,'readwrite').objectStore(STORE).put(item))}
- function removeSlide(id){return request(db.transaction(STORE,'readwrite').objectStore(STORE).delete(id))}
- function clearPreview(){previewUrls.forEach(URL.revokeObjectURL);previewUrls=[]}
- function renderPending(){clearPreview();const wrap=el('slideUploadPreview'),grid=el('slidePreviewGrid');wrap.classList.toggle('hidden',!pending.length);el('slidePendingCount').textContent=pending.length+'টি ছবি বাছাই করা হয়েছে';grid.innerHTML='';pending.forEach(file=>{const img=document.createElement('img');img.alt=file.name;const url=URL.createObjectURL(file);previewUrls.push(url);img.src=url;grid.appendChild(img)});el('slideConfirmBtn').disabled=!pending.length}
- function render(){const stage=el('slideStage'),item=slides[index],count=slides.length;el('slideCounter').textContent=count?(index+1)+' / '+count:'0 / 0';el('slidePrev').disabled=count<2;el('slideNext').disabled=count<2;el('slideDeleteBtn').disabled=!item;if(!item){stage.innerHTML='<div class="slide-empty"><div>▧</div><b>এখনো কোনো ছবি যোগ করা হয়নি</b><span>ছবি Upload করে OK চাপো।</span></div>';return}const url=URL.createObjectURL(item.image);stage.innerHTML='';const img=document.createElement('img');img.alt='Slider image '+(index+1);img.src=url;img.onload=()=>URL.revokeObjectURL(url);stage.appendChild(img)}
- el('slideImageInput').addEventListener('change',e=>{const files=[...e.target.files].filter(f=>f.type.startsWith('image/'));pending.push(...files);renderPending();e.target.value=''});
- el('slideClearPending').addEventListener('click',()=>{pending=[];renderPending()});
- el('slideConfirmBtn').addEventListener('click',async()=>{if(!pending.length)return;const btn=el('slideConfirmBtn');btn.disabled=true;btn.textContent='তৈরি হচ্ছে…';try{for(const file of pending){const item={id:Date.now()+'_'+Math.random().toString(36).slice(2),order:Date.now()+slides.length,image:file};await saveSlide(item);slides.push(item)}pending=[];index=Math.max(0,slides.length-pending.length-1);renderPending();render()}catch(err){alert('ছবিগুলো সংরক্ষণ করা যায়নি। Browser storage space পরীক্ষা করো।')}finally{btn.textContent='✓ OK — Slider তৈরি';btn.disabled=!pending.length}});
- el('slidePrev').addEventListener('click',()=>{if(slides.length>1){index=(index-1+slides.length)%slides.length;render()}});
- el('slideNext').addEventListener('click',()=>{if(slides.length>1){index=(index+1)%slides.length;render()}});
- el('slideDeleteBtn').addEventListener('click',async()=>{const item=slides[index];if(!item)return;if(!confirm('এই ছবিটি Slider থেকে মুছে ফেলবে?'))return;await removeSlide(item.id);slides.splice(index,1);index=Math.max(0,Math.min(index,slides.length-1));render()});
- openDB().then(async d=>{db=d;slides=await allSlides();render()}).catch(()=>{el('slideStage').innerHTML='<div class="slide-empty"><b>Browser storage চালু করা যায়নি</b><span>Chrome-এ site storage অনুমতি দিয়ে আবার চেষ্টা করো।</span></div>'});
-})();
 </script>
 
 <style id="resume-practice-style">
