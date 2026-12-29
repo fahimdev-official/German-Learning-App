@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Slider Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#141c30;--line:#283653;--blue:#4f8cff;--text:#edf3ff;--muted:#9aa9c4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#18284a 0,#0b1020 55%);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;min-height:100vh}
+header{padding:22px 5vw 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(22px,3vw,32px);margin:0}header p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.wrap{width:min(1200px,94vw);margin:0 auto 35px}
+.toolbar,.stagebox,.thumbbox{background:rgba(20,28,48,.94);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:14px;box-shadow:0 12px 35px #0003}
+.toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button,.upload-label,select{border:1px solid #344766;background:#1c2a45;color:var(--text);padding:10px 14px;border-radius:10px;font-size:14px;cursor:pointer}
+button:hover,.upload-label:hover{background:#2a4168;border-color:var(--blue)}button.primary{background:var(--blue);border-color:var(--blue);color:white;font-weight:700}
+button:disabled{opacity:.4;cursor:not-allowed}
+.upload-label{display:inline-flex;align-items:center;gap:8px;background:#203b68;border-color:#416da9}
+input[type=file]{display:none}select{padding:10px}
+.spacer{flex:1}
+.stage{height:min(62vh,650px);min-height:300px;background:#070b14;border-radius:13px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;display:none}
+.empty{text-align:center;padding:30px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:20px;margin-bottom:8px}
+.counter{position:absolute;right:14px;bottom:14px;background:#000a;padding:7px 11px;border-radius:20px;font-size:13px}
+.caption{min-height:25px;text-align:center;color:#c5d3ec;padding:10px 4px 0}
+.controls{display:flex;justify-content:center;align-items:center;gap:12px;padding-top:14px;flex-wrap:wrap}
+.controls button{min-width:95px}.thumb-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.thumb-head h2{font-size:16px;margin:0}.thumbs{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 9px}
+.thumb{width:105px;flex:0 0 105px;border:2px solid transparent;border-radius:10px;overflow:hidden;background:#0b1020;cursor:pointer;padding:0}
+.thumb.active{border-color:var(--blue);box-shadow:0 0 0 2px #4f8cff33}.thumb img{width:100%;height:68px;object-fit:cover;display:block}.thumb span{display:block;padding:6px;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hint{font-size:12px;color:var(--muted);line-height:1.6}
+.fullscreen .stage{height:100vh;min-height:0;border-radius:0}.fullscreen .stagebox{position:fixed;inset:0;z-index:20;padding:12px;border:0;border-radius:0;margin:0;background:#050811}.fullscreen .stage{height:calc(100vh - 82px)}.fullscreen .thumbbox,.fullscreen header,.fullscreen .toolbar{display:none}.fullscreen .controls{padding-top:8px}
+@media(max-width:600px){header{padding:18px 4vw 12px}.wrap{width:94vw}.stage{min-height:230px;height:48vh}.toolbar{padding:11px}.toolbar button,.upload-label{padding:9px 11px}.spacer{display:none}}
+</style>
+</head>
+<body>
+<header><div><h1>🖼️ Image Slider Studio</h1><p>নিজের ছবি যোগ করো, সিরিয়াল অনুযায়ী দেখো, স্লাইডশো চালাও।</p></div><button id="fullscreenBtn">⛶ Fullscreen</button></header>
+<main class="wrap">
+  <section class="toolbar">
+    <label class="upload-label" for="files">＋ ছবি যোগ করো</label><input id="files" type="file" accept="image/*" multiple>
+    <button id="playBtn" class="primary" disabled>▶ Play</button>
+    <label class="hint" for="speed">গতি:</label><select id="speed"><option value="2">২ সেকেন্ড</option><option value="3" selected>৩ সেকেন্ড</option><option value="5">৫ সেকেন্ড</option><option value="8">৮ সেকেন্ড</option><option value="10">১০ সেকেন্ড</option></select>
+    <span class="spacer"></span><button id="removeBtn" disabled>বর্তমান ছবি মুছুন</button><button id="clearBtn" disabled>সব মুছুন</button>
+  </section>
+  <section class="stagebox">
+    <div class="stage" id="stage">
+      <div class="empty" id="empty"><strong>এখনো কোনো ছবি যোগ করা হয়নি</strong>“＋ ছবি যোগ করো” বাটনে ক্লিক করে একসাথে অনেক ছবি নির্বাচন করো।</div>
+      <img id="mainImage" alt="বর্তমান স্লাইড">
+      <div class="counter" id="counter">0 / 0</div>
+    </div>
+    <div class="caption" id="caption">ছবি যোগ করলে এখানে ছবির নাম দেখা যাবে।</div>
+    <div class="controls">
+      <button id="prevBtn" disabled>← Previous</button>
+      <button id="nextBtn" disabled>Next →</button>
+    </div>
+  </section>
+  <section class="thumbbox">
+    <div class="thumb-head"><h2>ছবির তালিকা / Slides</h2><span class="hint" id="total">0টি ছবি</span></div>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="hint">কাজের নিয়ম: একাধিক ছবি একসাথে নির্বাচন করা যাবে। থাম্বনেইলে ক্লিক করলে সেই ছবিতে যাবে। কিবোর্ডের ← → দিয়ে আগের/পরের ছবি এবং Space দিয়ে Play/Pause করা যাবে।</div>
+  </section>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  let slides = [], index = 0, timer = null;
+  const files = $('files'), mainImage = $('mainImage'), empty = $('empty');
+  const buttons = ['playBtn','removeBtn','clearBtn','prevBtn','nextBtn'];
+  function update() {
+    const has = slides.length > 0;
+    buttons.forEach(id => $(id).disabled = !has);
+    $('counter').textContent = has ? `${index+1} / ${slides.length}` : '0 / 0';
+    $('total').textContent = `${slides.length}টি ছবি`;
+    empty.style.display = has ? 'none' : 'block';
+    mainImage.style.display = has ? 'block' : 'none';
+    $('caption').textContent = has ? slides[index].name : 'ছবি যোগ করলে এখানে ছবির নাম দেখা যাবে।';
+    $('prevBtn').disabled = !has || slides.length < 2;
+    $('nextBtn').disabled = !has || slides.length < 2;
+    $('removeBtn').disabled = !has;
+    $('clearBtn').disabled = !has;
+    $('playBtn').disabled = slides.length < 2;
+    $('playBtn').textContent = timer ? 'Ⅱ Pause' : '▶ Play';
+    if (has) mainImage.src = slides[index].url; else mainImage.removeAttribute('src');
+    renderThumbs();
+  }
+  function renderThumbs() {
+    const box = $('thumbs'); box.replaceChildren();
+    slides.forEach((s,i) => {
+      const b = document.createElement('button'); b.className = 'thumb' + (i===index?' active':'');
+      b.title = s.name;
+      const im = document.createElement('img'); im.src=s.url; im.alt='';
+      const label = document.createElement('span'); label.textContent=`${i+1}. ${s.name}`;
+      b.append(im,label); b.addEventListener('click',()=>{stop();index=i;update();});
+      box.append(b);
+    });
+  }
+  function stop(){ if(timer){clearInterval(timer);timer=null;} }
+  function go(n){ if(!slides.length)return; index=(n+slides.length)%slides.length; update(); }
+  function play(){
+    if(slides.length<2)return;
+    if(timer){stop();update();return;}
+    timer=setInterval(()=>go(index+1), Number($('speed').value)*1000); update();
+  }
+  files.addEventListener('change', e => {
+    const chosen = [...e.target.files].filter(f=>f.type.startsWith('image/'));
+    chosen.forEach(f=>slides.push({name:f.name,url:URL.createObjectURL(f)}));
+    if(slides.length && slides.length===chosen.length) index=0;
+    update(); files.value='';
+  });
+  $('prevBtn').addEventListener('click',()=>go(index-1));
+  $('nextBtn').addEventListener('click',()=>go(index+1));
+  $('playBtn').addEventListener('click',play);
+  $('speed').addEventListener('change',()=>{if(timer){stop();play();}});
+  $('removeBtn').addEventListener('click',()=>{
+    if(!slides.length)return; stop(); URL.revokeObjectURL(slides[index].url); slides.splice(index,1);
+    if(index>=slides.length)index=Math.max(0,slides.length-1); update();
+  });
+  $('clearBtn').addEventListener('click',()=>{
+    stop(); slides.forEach(s=>URL.revokeObjectURL(s.url)); slides=[];index=0;update();
+  });
+  $('fullscreenBtn').addEventListener('click',()=>{
+    document.body.classList.toggle('fullscreen');
+    $('fullscreenBtn').textContent=document.body.classList.contains('fullscreen')?'✕ Exit Fullscreen':'⛶ Fullscreen';
+  });
+  document.addEventListener('keydown',e=>{
+    if(e.target.matches('input,select,textarea'))return;
+    if(e.key==='ArrowRight')go(index+1);
+    if(e.key==='ArrowLeft')go(index-1);
+    if(e.code==='Space' && slides.length>1){e.preventDefault();play();}
+    if(e.key==='Escape' && document.body.classList.contains('fullscreen'))$('fullscreenBtn').click();
+  });
+  update();
+})();
+</script>
+</body>
+</html>
