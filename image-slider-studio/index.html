@@ -18,12 +18,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .upload-label{display:inline-flex;align-items:center;gap:8px;background:#203b68;border-color:#416da9}
 input[type=file]{display:none}select{padding:10px}
 .spacer{flex:1}
-.shortcutbox{background:rgba(20,28,48,.94);border:1px solid var(--line);border-radius:18px;padding:15px;margin-bottom:14px;box-shadow:0 12px 35px #0003}
-.shortcut-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.shortcut-head h2{font-size:16px;margin:0}
-.shortcut-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.shortcut{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #2b3b59;background:#101a2d;border-radius:11px;font-size:13px;color:#dce7fa}
-kbd{min-width:43px;text-align:center;padding:6px 9px;border:1px solid #526887;border-bottom-width:3px;border-radius:7px;background:#233653;color:#fff;font:700 13px Arial,sans-serif}
 .stage{height:min(62vh,650px);min-height:300px;background:#070b14;border-radius:13px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .stage img{max-width:100%;max-height:100%;object-fit:contain;display:none}
 .empty{text-align:center;padding:30px;color:var(--muted)}.empty strong{display:block;color:var(--text);font-size:20px;margin-bottom:8px}
@@ -40,24 +34,13 @@ kbd{min-width:43px;text-align:center;padding:6px 9px;border:1px solid #526887;bo
 </style>
 </head>
 <body>
-<header><div><h1>🖼️ Image Slider Studio</h1><p>নিজের ছবি যোগ করো, সিরিয়াল অনুযায়ী দেখো, স্লাইডশো চালাও।</p></div><button id="fullscreenBtn">⛶ Fullscreen</button></header>
+<header><div><h1>🖼️ Image Slider Studio</h1><p>নিজের ছবি যোগ করো, সিরিয়াল অনুযায়ী দেখো, স্লাইডশো চালাও।</p></div><button id="fullscreenBtn">⛶ Fullscreen <kbd>F</kbd></button></header>
 <main class="wrap">
   <section class="toolbar">
     <label class="upload-label" for="files">＋ ছবি যোগ করো</label><input id="files" type="file" accept="image/*" multiple>
-    <button id="playBtn" class="primary" disabled>▶ Play</button>
+    <button id="playBtn" class="primary" disabled>▶ Play <kbd>Space / Enter</kbd></button>
     <label class="hint" for="speed">গতি:</label><select id="speed"><option value="2">২ সেকেন্ড</option><option value="3" selected>৩ সেকেন্ড</option><option value="5">৫ সেকেন্ড</option><option value="8">৮ সেকেন্ড</option><option value="10">১০ সেকেন্ড</option></select>
     <span class="spacer"></span><button id="removeBtn" disabled>বর্তমান ছবি মুছুন</button><button id="clearBtn" disabled>সব মুছুন</button>
-  </section>
-  <section class="shortcutbox" aria-label="Keyboard shortcuts">
-    <div class="shortcut-head"><h2>⌨️ কিবোর্ড শর্টকাট</h2><span class="hint">সহজে মনে রাখার জন্য</span></div>
-    <div class="shortcut-grid">
-      <div class="shortcut"><kbd>←</kbd><span>আগের ছবি</span></div>
-      <div class="shortcut"><kbd>→</kbd><span>পরের ছবি</span></div>
-      <div class="shortcut"><kbd>Space</kbd><span>Play / Pause</span></div>
-      <div class="shortcut"><kbd>Enter</kbd><span>Play / Pause</span></div>
-      <div class="shortcut"><kbd>F</kbd><span>Fullscreen চালু / বন্ধ</span></div>
-      <div class="shortcut"><kbd>Esc</kbd><span>Fullscreen থেকে বের হও</span></div>
-    </div>
   </section>
   <section class="stagebox">
     <div class="stage" id="stage">
@@ -67,14 +50,14 @@ kbd{min-width:43px;text-align:center;padding:6px 9px;border:1px solid #526887;bo
     </div>
     <div class="caption" id="caption">ছবি যোগ করলে এখানে ছবির নাম দেখা যাবে।</div>
     <div class="controls">
-      <button id="prevBtn" disabled>← Previous</button>
-      <button id="nextBtn" disabled>Next →</button>
+      <button id="prevBtn" disabled>← Previous <kbd>←</kbd></button>
+      <button id="nextBtn" disabled>Next <kbd>→</kbd></button>
     </div>
   </section>
   <section class="thumbbox">
     <div class="thumb-head"><h2>ছবির তালিকা / Slides</h2><span class="hint" id="total">0টি ছবি</span></div>
     <div class="thumbs" id="thumbs"></div>
-    <div class="hint">কাজের নিয়ম: একাধিক ছবি একসাথে নির্বাচন করা যাবে। থাম্বনেইলে ক্লিক করলে সেই ছবিতে যাবে। কিবোর্ডের ← → দিয়ে আগের/পরের ছবি এবং Space দিয়ে Play/Pause করা যাবে।</div>
+    <div class="hint">কাজের নিয়ম: একাধিক ছবি একসাথে নির্বাচন করা যাবে। থাম্বনেইলে ক্লিক করলে সেই ছবিতে যাবে। শর্টকাট: ← / → ছবি বদলাও · Space / Enter Play-Pause · F Fullscreen · Esc বের হও।</div>
   </section>
 </main>
 <script>
@@ -96,7 +79,7 @@ kbd{min-width:43px;text-align:center;padding:6px 9px;border:1px solid #526887;bo
     $('removeBtn').disabled = !has;
     $('clearBtn').disabled = !has;
     $('playBtn').disabled = slides.length < 2;
-    $('playBtn').textContent = timer ? 'Ⅱ Pause' : '▶ Play';
+    $('playBtn').innerHTML = timer ? 'Ⅱ Pause <kbd>Space / Enter</kbd>' : '▶ Play <kbd>Space / Enter</kbd>';
     if (has) mainImage.src = slides[index].url; else mainImage.removeAttribute('src');
     renderThumbs();
   }
@@ -137,7 +120,7 @@ kbd{min-width:43px;text-align:center;padding:6px 9px;border:1px solid #526887;bo
   });
   $('fullscreenBtn').addEventListener('click',()=>{
     document.body.classList.toggle('fullscreen');
-    $('fullscreenBtn').textContent=document.body.classList.contains('fullscreen')?'✕ Exit Fullscreen':'⛶ Fullscreen';
+    $('fullscreenBtn').innerHTML=document.body.classList.contains('fullscreen')?'✕ Exit Fullscreen <kbd>F / Esc</kbd>':'⛶ Fullscreen <kbd>F</kbd>';
   });
   document.addEventListener('keydown',e=>{
     // Let focused form fields and buttons handle their own Enter/Space behavior.
